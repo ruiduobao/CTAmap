@@ -1,0 +1,5 @@
+pyshp>=2.3
+fiona>=1.9
+geopandas>=0.14
+shapely>=2.0
+python-docx>=1.1
