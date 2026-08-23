@@ -1,95 +1,95 @@
-# CTAmap 数据生产与验证脚本
+# CTAmap Data Production and Validation Scripts
 
-本仓库包含 **CTAmap**（中国 2000–2026 年连续行政区划矢量数据集）的属性修复、事件溯源与验证脚本。配套数据集发布在 Zenodo（见论文 Data Availability）。
+**English** | [简体中文](README_zh.md)
 
-## 背景
+This repository contains the attribute-repair, event-provenance and validation scripts for **CTAmap**, a continuous annual vector dataset of Chinese administrative divisions (2000–2026). The accompanying dataset is deposited on Zenodo (see *Data Availability* of the paper).
 
-CTAmap 是逐年快照的省/地/县三级行政区划矢量数据集（27 年 × 3 级，SHP + GeoPackage），每年 Y 图层 = Y 年 1 月 1 日 00:00 状态（即 Y−1 年末状态）。本文档脚本用于：
+## Background
 
-1. 属性修复与审计（双语属性、跨级一致性、官方代码表逐年核对）；
-2. 时序对账（相邻年度层衔接）；
-3. 事件表与文号索引构建（含官方 URL 网络核对）；
-4. `DOC_REF` 字段写入（DBF 二进制追加，不破坏原属性与几何）；
-5. 验证实验（几何精度、统计口径、稳健性、拓扑）。
+CTAmap provides yearly snapshots of provincial, prefectural and county-level divisions (27 years × 3 levels, Shapefile + GeoPackage). Each year-Y layer is the state at 00:00 on 1 January of year Y, i.e. the end of year Y−1. The scripts in this repository are used for:
 
-## 目录结构
+1. Attribute repair and auditing (bilingual attributes, cross-level consistency, yearly checks against official code lists);
+2. Temporal reconciliation (agreement between adjacent annual layers);
+3. Building the change-event table and the approval-document index (with online verification of official URLs);
+4. Writing the `DOC_REF` field (binary append to DBF, original attributes and geometry untouched);
+5. Validation experiments (geometric accuracy, statistical codes, robustness, topology).
+
+## Repository structure
 
 ```
-├── 00-05 系列         盘点/分析/属性审计（03_ctamap_analysis、05_attribute_audit 等）
-├── 06_fix_attributes.py            主属性修复脚本（P1–P8、C1–C4）
-├── 07_verify_official_codes.py     官方年度代码表逐年比对
-├── 08_build_event_table.py         从逐年变更文档构建事件表 change_events.csv
-├── 10_extra_audit.py               补充属性审计（GID_3/NAME_3 等）
-├── 11_temporal_reconcile.py        相邻层时序对账
-├── 12_extract_document_index.py    从年度文档提取文号/公告依据
-├── 13_verify_and_build_docrefs.py  网络核对文号 + 生成文号索引
-├── 15_build_docref_binary.py       DOC_REF 字段二进制追加（核心，含匹配逻辑）
-├── 16_enrich_official_urls.py      用事件单位名匹配官方年度变更页回填 URL
-├── 20_wp5c_standard_map_validation.py   几何精度验证（官方标准地图 GS 2024-0650）
-├── 21_wp5e_statistical_code_crosscheck.py  统计口径核对（NBS 12 位统计码）
-├── 22_wp5d_tolerance_robustness.py       容差三档稳健性
-├── 24_wp5d_building_block_substitution.py 建筑块替代稳健性
-├── 26-29 系列          DOC_REF 匹配逻辑测试与干跑
-├── 30_supplement_prefecture_events.py  补录 2000–2003 地级调整事件
-├── docref_match_v3.py  DOC_REF 要素—事件匹配核心逻辑（可复用模块）
-└── requirements.txt    依赖清单
+├── 00-05 series         inventory / analysis / attribute audit (03_ctamap_analysis, 05_attribute_audit, etc.)
+├── 06_fix_attributes.py            main attribute-repair script (P1–P8, C1–C4)
+├── 07_verify_official_codes.py     yearly comparison with official division-code lists
+├── 08_build_event_table.py         build change_events.csv from the annual change logs
+├── 10_extra_audit.py               supplementary attribute audit (GID_3/NAME_3, etc.)
+├── 11_temporal_reconcile.py        temporal reconciliation between adjacent layers
+├── 12_extract_document_index.py    extract approval numbers / announcement references from annual logs
+├── 13_verify_and_build_docrefs.py  verify approval numbers online + build the document index
+├── 15_build_docref_binary.py       binary append of the DOC_REF field (core, incl. matching logic)
+├── 16_enrich_official_urls.py      backfill official URLs by matching event unit names to annual change pages
+├── 20_wp5c_standard_map_validation.py    geometric accuracy vs the official standard map (GS 2024-0650)
+├── 21_wp5e_statistical_code_crosscheck.py  statistical-code cross-check (NBS 12-digit codes)
+├── 22_wp5d_tolerance_robustness.py        tolerance robustness (three tolerance levels)
+├── 24_wp5d_building_block_substitution.py building-block substitution robustness
+├── 26-29 series          DOC_REF matching tests and dry runs
+├── 30_supplement_prefecture_events.py  supplement prefecture-level events for 2000–2003
+├── docref_match_v3.py    core feature–event matching logic (reusable module)
+└── requirements.txt      dependencies
 ```
 
-## 环境要求
+## Requirements
 
 - Python 3.8+
-- 依赖：`pyshp`（shapefile）、`fiona`、`geopandas`、`shapely`、`docx`（论文编辑脚本用）
-- 可选：ArcGIS Pro / ArcPy（拓扑修复使用，见论文 Methods）
+- Dependencies: `pyshp`, `fiona`, `geopandas`, `shapely`, `python-docx`
+- Optional: ArcGIS Pro / ArcPy (used for topological repair, see *Methods* of the paper)
 
-安装：
+Install:
 
 ```bash
 pip install pyshp fiona geopandas shapely python-docx
 ```
 
-## 主要流程
+## Main workflow
 
-### 1. 属性修复与审计
-
-```bash
-python 05_attribute_audit.py       # 属性审计
-python 06_fix_attributes.py       # 主修复
-python 07_verify_official_codes.py  # 官方代码表逐年核对
-python 10_extra_audit.py          # 补充审计
-python 11_temporal_reconcile.py   # 时序对账
-```
-
-### 2. 事件表与 DOC_REF
+### 1. Attribute repair and audit
 
 ```bash
-python 08_build_event_table.py          # 构建 change_events.csv
-python 12_extract_document_index.py     # 提取文号/公告 → approval_document_index_extracted.csv
-python 13_verify_and_build_docrefs.py   # 网络核对 → approval_document_index.csv
-python 15_build_docref_binary.py        # 追加 DOC_REF 字段到 81 层 DBF
-python 30_supplement_prefecture_events.py  # 补录地级事件（可选）
+python 05_attribute_audit.py        # attribute audit
+python 06_fix_attributes.py        # main repair
+python 07_verify_official_codes.py # yearly check against official code lists
+python 10_extra_audit.py           # supplementary audit
+python 11_temporal_reconcile.py    # temporal reconciliation
 ```
 
-**DOC_REF 匹配逻辑**（`docref_match_v3.py`）：
-- 双窗口：当年变更（REMARKS 年份或 {year−1, year}）+ 历史沿革（任意年份，名称命中事件新单位）；
-- 省级/地级消歧：要素的"地级"必须在事件 region 中，避免同名误配（如鼓楼区）。
-
-### 3. 验证实验
+### 2. Event table and DOC_REF
 
 ```bash
-python 20_wp5c_standard_map_validation.py    # 官方标准地图几何对比（142 m 中位位移 / IoU 0.980）
-python 21_wp5e_statistical_code_crosscheck.py # NBS 统计口径分省核对
-python 22_wp5d_tolerance_robustness.py        # 容差三档（81 层 0 无效几何）
-python 24_wp5d_building_block_substitution.py # 建筑块替代（31 m / IoU 0.994）
+python 08_build_event_table.py          # build change_events.csv
+python 12_extract_document_index.py     # extract approval numbers -> approval_document_index_extracted.csv
+python 13_verify_and_build_docrefs.py   # online verification -> approval_document_index.csv
+python 15_build_docref_binary.py        # append the DOC_REF field to the 81 layer DBFs
+python 30_supplement_prefecture_events.py  # supplement prefecture-level events (optional)
 ```
 
-## 关键数据说明
+**DOC_REF matching logic** (`docref_match_v3.py`):
+- Dual window: current-year changes (REMARKS year or {year−1, year}) + full history (any year, feature name matches an event's new unit);
+- Province/prefecture disambiguation: the feature's prefecture name must appear in the event region, preventing false matches for duplicated names (e.g. Gulou District).
 
-- **事件表** `change_events_v2.csv`：448 个事件（408 县级 + 40 地级），含批复日期、
-  生效日期、事件类型、前驱后继、来源引文、官方 URL 与核对状态。
-- **文号索引** `approval_document_index.csv`：659 条文号/公告依据，含官方 URL。
-- **DOC_REF**：81 层每要素的批文/公告依据，DBF 254 字节上限，超长进
-  `event_document_links.csv`。
+### 3. Validation experiments
 
-## 许可
+```bash
+python 20_wp5c_standard_map_validation.py     # standard-map comparison (median displacement 142 m / IoU 0.980)
+python 21_wp5e_statistical_code_crosscheck.py # per-province NBS statistical-code cross-check
+python 22_wp5d_tolerance_robustness.py        # three tolerances (81 layers, zero invalid geometries)
+python 24_wp5d_building_block_substitution.py # building-block substitution (31 m / IoU 0.994)
+```
 
-脚本以 MIT 许可发布。数据以 CC BY 4.0 发布。
+## Key outputs
+
+- **Change-event table** `change_events_v2.csv`: 448 events (408 county-level + 40 prefecture-level), with approval and effective dates, event type, predecessor/successor units, source quotations, official URLs and verification status.
+- **Document index** `approval_document_index.csv`: 659 approval numbers / announcement references with official URLs.
+- **DOC_REF**: per-feature approval reference in all 81 layers (DBF 254-byte limit; overflow is kept in `event_document_links.csv`).
+
+## Licence
+
+Scripts are released under the MIT licence. The dataset is released under CC BY 4.0.
