@@ -34,6 +34,8 @@ CTAmap provides yearly snapshots of provincial, prefectural and county-level div
 ├── 26-29 series          DOC_REF matching tests and dry runs
 ├── 30_supplement_prefecture_events.py  supplement prefecture-level events for 2000–2003
 ├── docref_match_v3.py    core feature–event matching logic (reusable module)
+├── arcgis_pro/           ArcGIS Pro (ArcPy) scripts (50–59): bilingual TYPE_1/2/3 mapping,
+│                         per-event attribute and FORMER_NM/REMARKS backfill, type statistics
 └── requirements.txt      dependencies
 ```
 

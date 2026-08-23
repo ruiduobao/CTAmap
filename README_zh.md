@@ -34,6 +34,8 @@ CTAmap 是逐年快照的省/地/县三级行政区划矢量数据集（27 年 �
 ├── 26-29 系列          DOC_REF 匹配逻辑测试与干跑
 ├── 30_supplement_prefecture_events.py  补录 2000–2003 地级调整事件
 ├── docref_match_v3.py  DOC_REF 要素—事件匹配核心逻辑（可复用模块）
+├── arcgis_pro/         ArcGIS Pro（ArcPy）脚本（50–59）：中英类型对照（TYPE_1/2/3）、
+│                      逐事件属性与曾用名/备注回填、类型数量统计
 └── requirements.txt    依赖清单
 ```
 
