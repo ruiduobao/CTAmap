@@ -96,8 +96,8 @@ for y in YEARS:
     for i, r in enumerate(cr):
         name_cn = get(r, cf, ["地名", "县级"])
         code = get(r, cf, ["code", "区划码", "县级码"])
-        gid2 = get(r, cf, ["GID_2", "地级码"])
-        gid1 = get(r, cf, ["GID_1", "省级码"])
+        gid2 = get(r, cf, ["code_2", "地级码"])
+        gid1 = get(r, cf, ["code_1", "省级码"])
         pref_cn = get(r, cf, ["地级"])
         prov_cn = get(r, cf, ["省级"])
         name2 = get(r, cf, ["NAME_2"])
@@ -115,7 +115,7 @@ for y in YEARS:
         # year
         if year_f not in (None, "", str(y)):
             note("year_mismatch", y, f"{name_cn} year={year_f} 应={y}")
-        # GID_2 存在于地级层？
+        # code_2 存在于地级层？
         if gid2 and gid2 != "0":
             if gid2 in pref_code_map:
                 # 中文名比对
@@ -134,8 +134,8 @@ for y in YEARS:
                     note("county_pref_type_mismatch", y,
                          f"{name_cn}({code}) 县级TYPE_2='{type2}' 地级='{pref_type}'")
             else:
-                note("county_gid2_missing", y, f"{name_cn}({code}) GID_2={gid2} 地级层无此码")
-        # GID_1
+                note("county_gid2_missing", y, f"{name_cn}({code}) code_2={gid2} 地级层无此码")
+        # code_1
         if gid1 and gid1 != "0":
             if gid1 in prov_code_map:
                 pname = get(prov_code_map[gid1], pf, ["省"])
@@ -151,13 +151,13 @@ for y in YEARS:
                     note("county_prov_type_mismatch", y,
                          f"{name_cn}({code}) 县级TYPE_1='{type1}' 省级='{ptype}'")
             else:
-                note("county_gid1_missing", y, f"{name_cn}({code}) GID_1={gid1} 省级层无此码")
+                note("county_gid1_missing", y, f"{name_cn}({code}) code_1={gid1} 省级层无此码")
 
     # 地级 → 省级
     for i, r in enumerate(dr):
         name = get(r, df_, ["地名", "地级"])
         code = get(r, df_, ["区划码", "code", "地级码"])
-        gid1 = get(r, df_, ["GID_1", "省级码"])
+        gid1 = get(r, df_, ["code_1", "省级码"])
         prov_cn = get(r, df_, ["省级"])
         name1 = get(r, df_, ["NAME_1"])
         type1 = get(r, df_, ["TYPE_1"])
@@ -173,7 +173,7 @@ for y in YEARS:
                 if type1 and ptype and type1 != ptype:
                     note("pref_prov_type_mismatch", y, f"{name}({code}) 地级TYPE_1='{type1}' 省级='{ptype}'")
             else:
-                note("pref_gid1_missing", y, f"{name}({code}) GID_1={gid1} 省级层无此码")
+                note("pref_gid1_missing", y, f"{name}({code}) code_1={gid1} 省级层无此码")
 
     # 重复代码（排除 '0'）
     codes = [get(r, cf, ["code", "区划码", "县级码"]) for r in cr]

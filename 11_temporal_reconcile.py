@@ -63,13 +63,13 @@ for y in range(2000, 2026):
     for c in sorted(common):
         da, db = a[c], b[c]
         changes=[]
-        for field in ("地名","县级","ENG_NAME","NAME_3","VAR_NAME","VAR_NAME3","县级类","TYPE_3","GID_2","地级码","地级","NAME_2","TYPE_2","GID_1","省级码","省级"):
+        for field in ("地名","县级","ENG_NAME","NAME_3","VAR_NAME","VAR_NAME3","县级类","TYPE_3","code_2","地级码","地级","NAME_2","TYPE_2","code_1","省级码","省级"):
             va=str(da.get(field) or "").strip(); vb=str(db.get(field) or "").strip()
             if va != vb: changes.append((field,va,vb))
         if changes:
             cats=set()
             if any(f in {"地名","县级","ENG_NAME","NAME_3","VAR_NAME","VAR_NAME3"} for f,_,_ in changes): cats.add("name")
-            if any(f in {"GID_2","地级码","地级","NAME_2","TYPE_2"} for f,_,_ in changes): cats.add("parent")
+            if any(f in {"code_2","地级码","地级","NAME_2","TYPE_2"} for f,_,_ in changes): cats.add("parent")
             if any(f in {"县级类","TYPE_3"} for f,_,_ in changes): cats.add("type")
             row=dict(change_year=y, snapshot_from=y, snapshot_to=y+1, change_kind="same_code_attribute",
                      code=c, old_name=names(da), new_name=names(db), categories=";".join(sorted(cats)),

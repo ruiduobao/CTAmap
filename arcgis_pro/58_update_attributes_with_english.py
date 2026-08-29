@@ -36,7 +36,7 @@ feature_class = "T2013年初县级"
 # 更新要素属性的函数
 def update_attributes(feature_class):
     modified = False
-    with arcpy.da.UpdateCursor(feature_class, ["地名", "区划码", "县级", "县级码", "县级类", "ENG_NAME", "VAR_NAME", "code", "NAME_3", "VAR_NAME3", "GID_3", "TYPE_3"]) as cursor:
+    with arcpy.da.UpdateCursor(feature_class, ["地名", "区划码", "县级", "县级码", "县级类", "ENG_NAME", "VAR_NAME", "code", "NAME_3", "VAR_NAME3", "code_3", "TYPE_3"]) as cursor:
         for row in cursor:
             if row[cursor.fields.index("区划码")] == find_code:
                 row[cursor.fields.index("地名")] = name    # 地名
@@ -48,7 +48,7 @@ def update_attributes(feature_class):
                 row[cursor.fields.index("code")] = code
                 row[cursor.fields.index("NAME_3")] = ENG_NAME
                 row[cursor.fields.index("VAR_NAME3")] = VAR_NAME
-                row[cursor.fields.index("GID_3")] = code
+                row[cursor.fields.index("code_3")] = code
                 row[cursor.fields.index("TYPE_3")] = TYPE_3
             
                 cursor.updateRow(row)

@@ -4,7 +4,7 @@
 Rules:
   1. current-year window: REMARKS years if any, else {year-1, year};
      historical window: any year (only when name appears in the event's NEW units).
-  2. province disambiguation: the feature's 省级 (or province name from GID_1)
+  2. province disambiguation: the feature's 省级 (or province name from code_1)
      must appear in the event's region field; region-less events are accepted
      only for current-year matching (they describe the same-year change).
   3. name matching: current or former name appears in the event's old/new units
@@ -36,7 +36,7 @@ def event_text(e):
 
 
 def candidates_v3(d, year, v2):
-    code = str(d.get("区划码") or d.get("GID_3") or d.get("GID_2") or d.get("code") or "").strip()
+    code = str(d.get("区划码") or d.get("code_3") or d.get("code_2") or d.get("code") or "").strip()
     cur = str(d.get("地名") or d.get("省") or "").strip()
     former = str(d.get("曾用名") or "").strip()
     remark = str(d.get("备注") or "").strip()

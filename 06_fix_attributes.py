@@ -156,8 +156,8 @@ for y in YEARS:
     for f in cf:
         name = get(f, cprop, ["地名", "县级"])
         code = get(f, cprop, ["code", "区划码", "县级码"])
-        gid1 = get(f, cprop, ["GID_1", "省级码"])
-        gid2 = get(f, cprop, ["GID_2", "地级码"])
+        gid1 = get(f, cprop, ["code_1", "省级码"])
+        gid2 = get(f, cprop, ["code_2", "地级码"])
         name1 = get(f, cprop, ["NAME_1"])
         name2 = get(f, cprop, ["NAME_2"])
         type1 = get(f, cprop, ["TYPE_1"])
@@ -169,27 +169,27 @@ for y in YEARS:
             setv(f, cprop, "NAME_1", "Shaanxi")
             log_fix(y, "县级", name, code, "NAME_1", "Shanxi", "Shaanxi", "省级层 ENG_NAME=Shaanxi; 2026 层已对")
 
-        # ---- P2: 深圳 GID_1 错误（通用：GID_1 不在省级层且区划码前2位+0000 在省级层）----
+        # ---- P2: 深圳 code_1 错误（通用：code_1 不在省级层且区划码前2位+0000 在省级层）----
         ccode = get(f, cprop, ["区划码", "code"])
         if gid1 and gid1 != "0" and gid1 not in prov_eng and ccode and len(ccode) >= 2:
             cand = ccode[:2] + "0000"
             if cand in prov_eng:
-                setv(f, cprop, "GID_1", cand)
-                log_fix(y, "县级", name, code, "GID_1", gid1, cand,
-                        f"GID_1 非法({gid1} 非省级码)，按区划码前缀修正为 {cand}")
+                setv(f, cprop, "code_1", cand)
+                log_fix(y, "县级", name, code, "code_1", gid1, cand,
+                        f"code_1 非法({gid1} 非省级码)，按区划码前缀修正为 {cand}")
 
-        # ---- P3: 射洪 GID_2 ----
+        # ---- P3: 射洪 code_2 ----
         if y <= 2003 and code == "510922" and gid2 == "510922":
-            setv(f, cprop, "GID_2", "510900")
-            log_fix(y, "县级", name, code, "GID_2", "510922", "510900", "射洪县属遂宁市 510900（地级层存在）")
+            setv(f, cprop, "code_2", "510900")
+            log_fix(y, "县级", name, code, "code_2", "510922", "510900", "射洪县属遂宁市 510900（地级层存在）")
         # ---- P4: 海原 2003 ----
         if y == 2003 and code == "640421" and gid2 == "640500":
-            setv(f, cprop, "GID_2", "640400")
-            log_fix(y, "县级", name, code, "GID_2", "640500", "640400", "2003 年中卫市未设立；海原属固原 640400")
+            setv(f, cprop, "code_2", "640400")
+            log_fix(y, "县级", name, code, "code_2", "640500", "640400", "2003 年中卫市未设立；海原属固原 640400")
         # ---- P5: 蒙城 2000 ----
         if y == 2000 and code == "341622" and gid2 == "341600":
-            setv(f, cprop, "GID_2", "341200")
-            log_fix(y, "县级", name, code, "GID_2", "341600", "341200", "2000 年初亳州市未设立；蒙城属阜阳 341200")
+            setv(f, cprop, "code_2", "341200")
+            log_fix(y, "县级", name, code, "code_2", "341600", "341200", "2000 年初亳州市未设立；蒙城属阜阳 341200")
 
         # ---- P7: NAME_2/TYPE_2 vs 地级层; NAME_1/TYPE_1 vs 省级层 ----
         if gid2 and gid2 != "0" and gid2 in pref_eng:
@@ -202,7 +202,7 @@ for y in YEARS:
                 log_fix(y, "县级", name, code, "TYPE_2", type2, pref_type[gid2],
                         f"对齐地级层 TYPE_2({gid2})")
         elif gid2 and gid2 != "0" and gid2 not in pref_eng:
-            log_issue(y, "县级", name, code, "GID_2", gid2, "gid2_missing",
+            log_issue(y, "县级", name, code, "code_2", gid2, "gid2_missing",
                       f"地级层无此码；如为省直管/直辖市设计请忽略，否则人工确认")
 
         if gid1 and gid1 != "0" and gid1 in prov_eng:

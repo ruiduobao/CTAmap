@@ -75,7 +75,7 @@ def web_for(docs,source,b,bs):
  r=cand[0];return r.get("official_url","") or "",r.get("web_verification_status","") or "partially_verified",r.get("web_verified_title","") or ""
 
 def feature_code(d):
- for k in ("区划码","code","GID_3","GID_2","GID_1","省级码"):
+ for k in ("区划码","code","code_3","code_2","code_1","省级码"):
   v=str(d.get(k) or "").strip()
   if re.fullmatch(r"\d{6}",v):return v
  return ""

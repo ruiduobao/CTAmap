@@ -68,7 +68,7 @@ def load_ct(year):
         props = src.schema["properties"]
         for f in src:
             p = f["properties"]
-            code = str(p["GID_3"]) if "GID_3" in p else str(p.get("区划码", ""))
+            code = str(p["code_3"]) if "code_3" in p else str(p.get("区划码", ""))
             d[code] = shape(f["geometry"])
     return d
 

@@ -72,7 +72,7 @@ def load_ct(year):
     out = {}
     sf = shapefile.Reader(shp, encoding="utf-8")
     fields = [x[0] for x in sf.fields[1:]]
-    ci = fields.index("GID_3")
+    ci = fields.index("code_3")
     ni = fields.index("NAME_3")
     for i in range(len(sf)):
         r = sf.record(i)

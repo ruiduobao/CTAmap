@@ -21,7 +21,7 @@ CTAmap 是逐年快照的省/地/县三级行政区划矢量数据集（27 年 �
 ├── 06_fix_attributes.py            主属性修复脚本（P1–P8、C1–C4）
 ├── 07_verify_official_codes.py     官方年度代码表逐年比对
 ├── 08_build_event_table.py         从逐年变更文档构建事件表 change_events.csv
-├── 10_extra_audit.py               补充属性审计（GID_3/NAME_3 等）
+├── 10_extra_audit.py               补充属性审计（code_3/NAME_3 等）
 ├── 11_temporal_reconcile.py        相邻层时序对账
 ├── 12_extract_document_index.py    从年度文档提取文号/公告依据
 ├── 13_verify_and_build_docrefs.py  网络核对文号 + 生成文号索引

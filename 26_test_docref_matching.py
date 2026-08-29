@@ -40,7 +40,7 @@ def candidates_v2(d, year):
         Qujiang district (established 2004) whose 2004 approval document is
         part of its provenance.
     """
-    code = str(d.get("区划码") or d.get("GID_3") or d.get("code") or "").strip()
+    code = str(d.get("区划码") or d.get("code_3") or d.get("code") or "").strip()
     cur = str(d.get("地名") or d.get("省") or "").strip()
     former = str(d.get("曾用名") or "").strip()
     remark = str(d.get("备注") or "").strip()

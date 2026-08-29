@@ -21,7 +21,7 @@ CTAmap provides yearly snapshots of provincial, prefectural and county-level div
 ├── 06_fix_attributes.py            main attribute-repair script (P1–P8, C1–C4)
 ├── 07_verify_official_codes.py     yearly comparison with official division-code lists
 ├── 08_build_event_table.py         build change_events.csv from the annual change logs
-├── 10_extra_audit.py               supplementary attribute audit (GID_3/NAME_3, etc.)
+├── 10_extra_audit.py               supplementary attribute audit (code_3/NAME_3, etc.)
 ├── 11_temporal_reconcile.py        temporal reconciliation between adjacent layers
 ├── 12_extract_document_index.py    extract approval numbers / announcement references from annual logs
 ├── 13_verify_and_build_docrefs.py  verify approval numbers online + build the document index

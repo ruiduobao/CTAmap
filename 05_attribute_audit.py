@@ -5,7 +5,7 @@
 跨级属性一致性审计（只读，不改数据）：
 对 27 年 × 省/地/县 三层（修复后系列 编码修改-2000-2026_修复后_2026.06.23）执行：
 A. 结构：每层字段清单、要素数、.cpg 声明 vs DBF 实际编码
-B. 跨级代码一致性：县级 GID_1/GID_2 是否存在于省级/地级层；代码前缀 (2/4 位) 是否匹配
+B. 跨级代码一致性：县级 code_1/code_2 是否存在于省级/地级层；代码前缀 (2/4 位) 是否匹配
 C. 跨级名称一致性：县级 NAME_1/NAME_2 是否等于省级"省"/地级"地名"；地级 NAME_1 vs 省级"省"
 D. 类型一致性：县级 TYPE_1/TYPE_2 vs 省级"省类型"/地级"地级类"
 E. 内部一致性：县级"地名"vs"县级"、code vs 区划码/县级码；空值；重复代码；year 字段
@@ -95,8 +95,8 @@ for y in YEARS:
     for i, r in enumerate(cr):
         name = get(r, cf, ["地名", "县级"])
         code = get(r, cf, ["code", "区划码", "县级码"])
-        gid1 = get(r, cf, ["GID_1", "省级码"])
-        gid2 = get(r, cf, ["GID_2", "地级码"])
+        gid1 = get(r, cf, ["code_1", "省级码"])
+        gid2 = get(r, cf, ["code_2", "地级码"])
         name1 = get(r, cf, ["NAME_1", "省级"])
         name2 = get(r, cf, ["NAME_2", "地级"])
         type1 = get(r, cf, ["TYPE_1", "省级类"])
@@ -114,10 +114,10 @@ for y in YEARS:
         # B1 代码前缀
         if code and len(code) == 6:
             if gid2 and not code.startswith(gid2[:4]):
-                note("county_code_pref2", y, f"{name}({code}) GID_2={gid2} 前缀不符")
+                note("county_code_pref2", y, f"{name}({code}) code_2={gid2} 前缀不符")
             if gid1 and not code.startswith(gid1[:2]):
-                note("county_code_pref1", y, f"{name}({code}) GID_1={gid1} 前缀不符")
-        # B2 GID_2 存在性 + C2 名称一致性
+                note("county_code_pref1", y, f"{name}({code}) code_1={gid1} 前缀不符")
+        # B2 code_2 存在性 + C2 名称一致性
         if gid2:
             if gid2 in pre_by_code:
                 pre_name = get(pre_by_code[gid2], df_, ["地名", "地级"])
@@ -129,10 +129,10 @@ for y in YEARS:
                     note("county_pref_type_mismatch", y,
                          f"{name}({code}) 县级TYPE_2='{type2}' 地级层='{pre_type}'")
             else:
-                note("county_gid2_missing", y, f"{name}({code}) GID_2={gid2} 地级层无此码")
+                note("county_gid2_missing", y, f"{name}({code}) code_2={gid2} 地级层无此码")
         else:
-            note("county_gid2_empty", y, f"{name} GID_2 为空")
-        # B3 GID_1 存在性 + C3
+            note("county_gid2_empty", y, f"{name} code_2 为空")
+        # B3 code_1 存在性 + C3
         if gid1:
             if gid1 in prov_by_code:
                 pname = get(prov_by_code[gid1], pf, ["省"])
@@ -144,15 +144,15 @@ for y in YEARS:
                     note("county_prov_type_mismatch", y,
                          f"{name}({code}) 县级TYPE_1='{type1}' 省级='{ptype}'")
             else:
-                note("county_gid1_missing", y, f"{name}({code}) GID_1={gid1} 省级层无此码")
+                note("county_gid1_missing", y, f"{name}({code}) code_1={gid1} 省级层无此码")
         else:
-            note("county_gid1_empty", y, f"{name} GID_1 为空")
+            note("county_gid1_empty", y, f"{name} code_1 为空")
 
     # 地级 → 省级 一致性
     for i, r in enumerate(dr):
         name = get(r, df_, ["地名", "地级"])
         code = get(r, df_, ["区划码", "code", "地级码"])
-        gid1 = get(r, df_, ["GID_1", "省级码"])
+        gid1 = get(r, df_, ["code_1", "省级码"])
         name1 = get(r, df_, ["NAME_1", "省级"])
         type1 = get(r, df_, ["TYPE_1", "省级类"])
         if gid1:
@@ -166,9 +166,9 @@ for y in YEARS:
                     note("pref_prov_type_mismatch", y,
                          f"{name}({code}) 地级TYPE_1='{type1}' 省级='{ptype}'")
             else:
-                note("pref_gid1_missing", y, f"{name}({code}) GID_1={gid1} 省级层无此码")
+                note("pref_gid1_missing", y, f"{name}({code}) code_1={gid1} 省级层无此码")
         else:
-            note("pref_gid1_empty", y, f"{name} GID_1 为空")
+            note("pref_gid1_empty", y, f"{name} code_1 为空")
 
     # 重复代码统计
     codes = [get(r, cf, ["code", "区划码", "县级码"]) for r in cr]
