@@ -1,0 +1,54 @@
+{
+  "out_dir": "../output",
+  "snapshots": {
+    "root": "REPLACE_WITH_UNPACKED_CTAMAP_GPKG_ROOT",
+    "years": [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011,
+              2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+              2024, 2025, 2026],
+    "path_template": "{root}/{year}/{level}/T{year}_{level}.gpkg",
+    "levels": {
+      "county": {
+        "code_field": "code_3",
+        "name_field": "县级",
+        "province_field": "省级",
+        "prefecture_field": "地级",
+        "code3_field": "code_3",
+        "encoding": "utf-8"
+      },
+      "prefecture": {
+        "code_field": "code_2",
+        "name_field": "地级",
+        "province_field": "省级",
+        "code3_field": "code_2",
+        "encoding": "utf-8"
+      },
+      "province": {
+        "code_field": "省级码",
+        "name_field": "省",
+        "code3_field": "省级码",
+        "encoding": "utf-8"
+      }
+    }
+  },
+  "levels_expected": ["county", "prefecture", "province"],
+  "events": {
+    "path": "REPLACE_WITH_TABLES/change_events_v2.csv",
+    "year_field": "year",
+    "effective_year_field": "snapshot_year",
+    "unique_id_field": "event_id",
+    "level_field": "level",
+    "old_code_field": "old_unit",
+    "new_code_field": "new_unit",
+    "old_name_field": "old_unit",
+    "new_name_field": "new_unit",
+    "event_type_field": "event_type",
+    "source_field": "source_path",
+    "note_field": "note",
+    "encoding": "utf-8-sig",
+    "level_value_map": {"county": "county", "prefecture": "prefecture", "province": "province"}
+  },
+  "crs": {
+    "equal_area": "EPSG:6933"
+  },
+  "placeholder_codes": ["", "0", "00", "000", "0000", "00000", "000000", "nan", "none", "null", "n/a", "-", "-1", "999", "9999", "99999", "999999", "不统计"]
+}

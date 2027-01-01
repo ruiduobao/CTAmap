@@ -4,6 +4,8 @@
 
 This repository contains the attribute-repair, event-provenance and validation scripts for **CTAmap**, a continuous annual vector dataset of Chinese administrative divisions (2000–2026). The accompanying dataset is deposited on Zenodo (see *Data Availability* of the paper).
 
+[Validation scripts for Tables S6–S11](validation/README.md) reproduce the historical checkpoints and cross-year comparisons.
+
 ## Background
 
 CTAmap provides yearly snapshots of provincial, prefectural and county-level divisions (27 years × 3 levels, Shapefile + GeoPackage). Each year-Y layer is the state at 00:00 on 1 January of year Y, i.e. the end of year Y−1. The scripts in this repository are used for:

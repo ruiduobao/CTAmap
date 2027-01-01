@@ -1,0 +1,10 @@
+# Cross-year audit (S8-S11) and historical checkpoints (S6-S7)
+# Certified versions are recorded in docs/TEMPORAL_METHODS.md and docs/HISTORICAL.md.
+numpy>=1.26
+pandas>=2.3
+shapely>=2.0
+pyproj>=3.6
+scipy>=1.13
+geopandas>=1.0
+pyogrio>=0.10
+pytest>=8.0
