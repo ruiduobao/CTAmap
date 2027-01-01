@@ -1,8 +1,8 @@
-# CTAmap cross-year feature pairs from Table S11
+# CTAmap cross-year feature pairs
 
-[Download or view the 396 pairs](./cross_year_pairs.csv) · [CTAmap data on Zenodo](https://doi.org/10.5281/zenodo.22179207)
+[Download or view the 396 pairs](./CTAmap_cross_year_pairs.csv) · [CTAmap data on Zenodo](https://doi.org/10.5281/zenodo.22179207)
 
-`cross_year_pairs.csv` contains all 355 county-level and 41 prefecture-level pairs in the **Neither** column of Supplementary Table S11. Each row compares one feature across two consecutive 1 January snapshots. A feature can occur in several transitions. Read `code` and `new_code` as text. The file uses UTF-8 with a byte order mark.
+`CTAmap_cross_year_pairs.csv` contains all 355 county-level and 41 prefecture-level pairs in the **Neither** column of Supplementary Table S11. Each row compares one feature across two consecutive 1 January snapshots. A feature can occur in several transitions. Read `code` and `new_code` as text. The file uses UTF-8 with a byte order mark.
 
 The comparison covers the 26 transitions from 2000 to 2026. The initial screen tested matched geometries for equality and for corresponding vertex offsets within 10⁻⁷ degrees. Pairs outside these categories entered the event-linkage screen. The **Neither** group consists of pairs for which this screen found neither a direct event match nor proximity within 10⁻⁶ degrees to an event-named unit in the same province and transition. These thresholds are comparison settings. They do not measure positional accuracy.
 
